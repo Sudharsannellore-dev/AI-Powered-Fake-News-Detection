@@ -1,0 +1,50 @@
+/* ============ Global page background ============ */
+/* Single fixed, full-viewport banner layer shared by every route. Pages and
+   components never set their own background image — they just render on top
+   of this layer, so the artwork persists across navigation and reloads.
+
+   Tunables:
+     --banner-veil-alpha  0 = raw artwork, 1 = fully hidden behind the veil
+     --banner-position    where the artwork is anchored inside the viewport
+     --banner-blur        blur radius applied to the artwork layer only */
+
+:root {
+  --banner-image: url('/truthscan-banner.png');
+  --banner-veil-color: 250, 248, 243;
+  --banner-veil-alpha: 0.82;
+  --banner-position: center center;
+  --banner-blur: 6px;
+}
+
+/* Artwork layer. The `filter` is scoped to this pseudo-element, so the UI,
+   text, cards and buttons painted above it are never blurred. The layer is
+   inset by twice the blur radius so the softened edges are sampled from
+   outside the viewport instead of fading to transparent. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: calc(var(--banner-blur) * -2);
+  z-index: -2;
+  pointer-events: none;
+  transform: translateZ(0);
+  filter: blur(var(--banner-blur));
+  background-color: var(--bg-base);
+  background-image:
+    linear-gradient(rgba(var(--banner-veil-color), var(--banner-veil-alpha)), rgba(var(--banner-veil-color), var(--banner-veil-alpha))),
+    var(--banner-image);
+  background-repeat: no-repeat;
+  background-position: var(--banner-position);
+  background-size: cover, cover;
+  background-attachment: fixed;
+}
+
+/* Base tone under the artwork, so gutters where the image is cropped away
+   (very tall or very wide viewports) stay flat. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-color: var(--bg-base);
+}

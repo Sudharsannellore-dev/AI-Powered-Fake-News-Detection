@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Frontend builds and caches
+dist/
+dist-ssr/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+
+# Logs and runtime output
+logs/
+*.log
+*.err
+backend_run.*
+vite_run.*
+vite.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local/generated data
+tmp/
+temp/
+/tmp
+/r_s2
+/r_s3
+/calculator.html
+r_*.json
+backend/data/image_cache.json
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

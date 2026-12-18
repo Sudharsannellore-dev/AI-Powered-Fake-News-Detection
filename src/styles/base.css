@@ -1,0 +1,71 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-primary);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root { min-height: 100vh; }
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+input, textarea { font: inherit; color: inherit; }
+ul, ol { list-style: none; }
+img, svg { display: block; }
+
+::selection { background: var(--accent-soft); color: var(--text-primary); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+.text-display { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: 700; letter-spacing: -0.02em; }
+.text-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 700; letter-spacing: -0.015em; }
+.text-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 600; letter-spacing: -0.01em; }
+.text-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 600; }
+.text-body { font-size: var(--fs-body); line-height: var(--lh-body); }
+.text-caption { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--text-secondary); }
+.text-meta { font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+
+/* Grid */
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+.span-12 { grid-column: span 12; }
+.span-8 { grid-column: span 8; }
+.span-6 { grid-column: span 6; }
+.span-4 { grid-column: span 4; }
+.span-3 { grid-column: span 3; }
+
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(8, 1fr); }
+  .span-3, .span-4 { grid-column: span 4; }
+  .span-6, .span-8 { grid-column: span 8; }
+}
+
+@media (max-width: 767px) {
+  .grid { grid-template-columns: repeat(4, 1fr); }
+  .span-3, .span-4, .span-6, .span-8 { grid-column: span 4; }
+}
+
+/* Page container: shared left/right edges */
+.page {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 48px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (max-width: 1023px) {
+  .page { padding: 32px 32px 48px; }
+}
+
+@media (max-width: 767px) {
+  .page { padding: 24px 16px 120px; gap: var(--space-3); }
+}
